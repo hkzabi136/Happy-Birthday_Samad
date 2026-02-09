@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Samad!</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 450px;
+            z-index: 10;
+            transition: 0.5s;
+        }
+
+        h1 { color: #ff4757; margin-bottom: 10px; }
+        .roast-text { font-style: italic; color: #555; margin-bottom: 20px; }
+
+        .btn-main {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Party Section Styles */
+        #party-section {
+            display: none; /* Shuru mein hidden rahega */
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-container { margin-top: 30px; position: relative; width: 300px; height: 100px; }
+        
+        .yes-btn {
+            background: #2ed573;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .no-btn {
+            background: #ff4757;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            position: absolute;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+
+        .celebration-msg { display: none; text-align: center; }
+        
+        /* Floating Balloons */
+        .balloon {
+            position: absolute;
+            width: 30px; height: 40px;
+            border-radius: 50%;
+            bottom: -100px;
+            animation: float 4s infinite ease-in;
+            opacity: 0.7;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <h1>Oye Samad! 🎂</h1>
+        <p class="message">Happy Birthday mere Jigar! 🎂</p>
+        <p>Janum din mubarak ho mere bhai. Allah teri har jayez dua poori kare!</p>
+        <p class="roast-text">"Mubarak ho Samad! Tu ek saal aur bada ho gaya hai, lekin teri harkatein abhi bhi nursery ke bache wali hain. Allah kare is saal tujhe thodi aqal mil jaye (waise umeed kam hi hai)!"</p>
+        <button class="btn-main" onclick="showPartySection()">Ab Treat ki baat karein? 🍗</button>
+    </div>
+
+    <div id="party-section">
+        <h2 id="question">Chalo beta Samad, imandari se bata... <br> Party kab de raha hai?</h2>
+        
+        <div class="celebration-msg" id="thanks-msg">
+            <h1 style="font-size: 4rem;">Shukriyaaa! 😍</h1>
+            <p style="font-size: 1.5rem;">Mujhe pata tha tu mera "Kanjoos" dost hai! (Wo Sorry Sorry Baray Dil wala Ameer😍).</p>
+            <p>Allah tujhe itni khushiyan de ke tu treat dete waqt kanjoosi bhool jaye! 💸</p>
+            <p><b>Ab jaldi se screenshot bhej ke confirm kar! 🍕🏃‍♂️</b></p>
+        </div>
+
+        <div class="btn-container" id="actions">
+            <button class="yes-btn" onclick="sayYes()">Bas Jab Tu Bole!</button>
+            <button class="no-btn" id="no-btn" onmouseover="moveNoButton()">Nahi Dunga</button>
+        </div>
+    </div>
+
+    <script>
+        // Balloons function
+        function createBalloon() {
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            b.style.left = Math.random() * 100 + 'vw';
+            b.style.backgroundColor = 'hsl(' + (Math.random() * 360) + ', 70%, 60%)';
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 4000);
+        }
+        setInterval(createBalloon, 400);
+
+        function showPartySection() {
+            document.getElementById('main-card').style.display = 'none';
+            document.getElementById('party-section').style.display = 'flex';
+        }
+
+        function moveNoButton() {
+            const btn = document.getElementById('no-btn');
+            // Button ko random jagah move karna
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            
+            btn.style.position = 'fixed'; // Full screen par kahin bhi bhagega
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function sayYes() {
+            document.getElementById('question').style.display = 'none';
+            document.getElementById('actions').style.display = 'none';
+            document.getElementById('thanks-msg').style.display = 'block';
+            
+            // Extra effect for YES
+            for(let i=0; i<50; i++) {
+                setTimeout(createBalloon, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
